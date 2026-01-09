@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Appointment - Healthcare</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <div class="logo">Healthcare</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html" class="login-btn">Login</a>
+    </nav>
+</header>
+
+<div style="max-width:500px; margin:100px auto; color:white;">
+    <div class="card animate-card" style="background:#fff5f5;">
+        <h2 style="color:black">Book Your Appointment</h2>
+        <p>Select your department, preferred doctor, date, and time (AM/PM).</p>
+        <form id="appointmentForm">
+            <label>Department</label>
+            <select id="department" required onchange="updateDoctors()">
+                <option value="">Select Department</option>
+                <option value="Cardiology">Cardiology</option>
+                <option value="Neurology">Neurology</option>
+                <option value="Orthopedics">Orthopedics</option>
+                <option value="Pediatrics">Pediatrics</option>
+            </select>
+
+            <label>Doctor</label>
+            <select id="doctor" required>
+                <option value="">Select Doctor</option>
+            </select>
+
+            <label>Date</label>
+            <input type="date" id="date" required>
+
+            <label>Time (AM/PM)</label>
+            <input type="text" id="time" placeholder="10:30 AM" required>
+
+            <button type="submit" class="btn">Book Now</button>
+        </form>
+    </div>
+</div>
+
+<footer>
+    © 2026 Healthcare Appointment System | All Rights Reserved<br>
+</footer>
+
+<script>
+// Doctors per department
+const doctors = {
+    Cardiology: ["Dr. John Smith", "Dr. Emily Davis", "Dr. Robert Lee"],
+    Neurology: ["Dr. Sarah Lee", "Dr. Kevin Brown", "Dr. Alice Kim"],
+    Orthopedics: ["Dr. Michael Brown", "Dr. Linda Green", "Dr. James White"],
+    Pediatrics: ["Dr. Anna Taylor", "Dr. David Clark", "Dr. Sophia Hall"]
+};
+
+function updateDoctors(){
+    const dept = document.getElementById('department').value;
+    const doctorSelect = document.getElementById('doctor');
+    doctorSelect.innerHTML = '<option value="">Select Doctor</option>';
+    if(doctors[dept]){
+        doctors[dept].forEach(doc => {
+            const option = document.createElement('option');
+            option.value = doc;
+            option.innerText = doc;
+            doctorSelect.appendChild(option);
+        });
+    }
+}
+
+document.getElementById('appointmentForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const appointment = {
+        department: document.getElementById('department').value,
+        doctor: document.getElementById('doctor').value,
+        date: document.getElementById('date').value,
+        time: document.getElementById('time').value
+    };
+    localStorage.setItem('latestAppointment', JSON.stringify(appointment));
+    window.location.href = "confirmation.html";
+});
+</script>
+</body>
+</html>

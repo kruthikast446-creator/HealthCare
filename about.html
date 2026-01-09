@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>About Us - Healthcare Appointment</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <div class="logo">Healthcare</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html" class="login-btn">Login</a>
+    </nav>
+</header>
+
+<div style="max-width:1000px; margin:100px auto; color:white;">
+    <h1 class="animate-card">About Our Hospital</h1>
+    <p class="animate-card" style="animation-delay:0.2s;">
+        We are a leading hospital providing world-class medical care across multiple specialties. 
+        With modern facilities and experienced doctors, we ensure patient-centered care at all times.
+    </p>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; margin-top:40px;">
+        <div class="card animate-card" style="animation-delay:0.4s; background:#f2f7ff;">
+            <h3 style="color:black">Mission</h3>
+            <p>Deliver high-quality, compassionate healthcare for all patients.</p>
+        </div>
+        <div class="card animate-card" style="animation-delay:0.6s; background:#fff5f5;">
+            <h3 style="color:black">Vision</h3>
+            <p>Be recognized as a premier hospital for advanced treatment and research.</p>
+        </div>
+        <div class="card animate-card" style="animation-delay:0.8s; background:#f2fff5;">
+            <h3 style="color:black">History</h3>
+            <p>Serving the community for over 20 years with excellence in healthcare.</p>
+        </div>
+    </div>
+
+    <h2 style="margin-top:50px;">Our Expert Team</h2>
+    <div class="team">
+        <div class="card animate-card" style="animation-delay:0.2s;">
+            <img src="https://t4.ftcdn.net/jpg/01/52/29/85/360_F_152298508_kROJvNFrVZ0K5yERS9HS8xVYzjEI1Dhb.jpg" alt="Doctor">
+            <h4>Dr. John Smith</h4>
+            <p>Cardiologist</p>
+        </div>
+        <div class="card animate-card" style="animation-delay:0.4s;">
+            <img src="https://t3.ftcdn.net/jpg/15/27/88/62/360_F_1527886237_18RlONKanlkO8h9eBi2WTJDzC3WskHxD.jpg" alt="Doctor">
+            <h4>Dr. Sarah Lee</h4>
+            <p>Neurologist</p>
+        </div>
+        <div class="card animate-card" style="animation-delay:0.6s;">
+            <img src="data:image/png;base64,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" alt="Doctor">
+            <h4>Dr. Michael Brown</h4>
+            <p>Orthopedic Surgeon</p>
+        </div>
+    </div>
+</div>
+
+<footer>
+    © 2026 Healthcare Appointment System | All Rights Reserved<br>
+</footer>
+</body>
+</html>

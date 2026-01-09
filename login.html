@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login | Healthcare Appointment</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background: linear-gradient(135deg, #656d69, #575b58);
+    display:flex;
+    flex-direction:column;
+}
+
+/* ===== HEADER ===== */
+header{
+    background:#100f0f;
+    padding:15px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+header h2{
+    color:#2dbf64;
+}
+
+header nav a{
+    margin-left:20px;
+    text-decoration:none;
+    color:#333;
+    font-weight:600;
+}
+
+header nav .login-btn{
+    padding:6px 14px;
+    background:#2dbf64;
+    color:white;
+    border-radius:6px;
+}
+
+header nav .login-btn:hover{
+    background:#249c53;
+}
+
+/* ===== LOGIN SECTION ===== */
+.login-section{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* LOGIN BOX */
+.login-box{
+    background:#ffffff;
+    width:380px;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* TEXT */
+.login-box h3{
+    text-align:center;
+    margin-bottom:5px;
+}
+
+.login-box p{
+    text-align:center;
+    font-size:14px;
+    color:#666;
+    margin-bottom:20px;
+}
+
+/* INPUTS */
+.login-box label{
+    font-size:14px;
+    font-weight:bold;
+}
+
+.login-box input{
+    width:100%;
+    padding:8px;
+    margin-top:5px;
+    margin-bottom:12px;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+
+/* REMEMBER */
+.remember{
+    display:flex;
+    align-items:center;
+    font-size:13px;
+    margin-bottom:15px;
+}
+
+.remember input{
+    margin-right:6px;
+}
+
+/* LOGIN BUTTON */
+.login-btn-main{
+    width:100%;
+    padding:10px;
+    background:#2dbf64;
+    border:none;
+    border-radius:20px;
+    color:white;
+    font-size:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.login-btn-main:hover{
+    background:#249c53;
+    transform:scale(1.05);
+}
+
+/* FOOTER */
+footer{
+    background:#ffffff;
+    text-align:center;
+    padding:10px;
+    font-size:13px;
+    color:#666;
+    box-shadow:0 -3px 10px rgba(0,0,0,0.1);
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+    <header style="background:rgb(11, 11, 11); color:rgb(255, 255, 255);">
+    <h2>Healthcare</h2>
+    <nav>
+        <a href="index.html" style="color:white;">Home</h2></a>
+        <a href="about.html" style="color:white;">About</a>
+        <a href="contact.html" style="color:white;">Contact</a>
+        <a href="login.html" class="login-btn">Login</a>
+    </nav>
+</header>
+
+<!-- LOGIN -->
+<div class="login-section">
+    <div class="login-box">
+
+        <h3>Welcome</h3>
+
+        <form onsubmit="return loginCheck()">
+
+            <label>Email</label>
+            <input type="email" id="email"
+                   placeholder="patient@hospital.com / doctor@hospital.com / admin@hospital.com"
+                   required>
+
+            <label>Password</label>
+            <input type="password" id="password"
+                   placeholder="patient123 / doctor123 / admin123"
+                   required>
+
+            <div class="remember">
+                <input type="checkbox">
+                <span>Remember me</span>
+            </div>
+
+            <button class="login-btn-main">Login</button>
+        </form>
+
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer style="background:black; color:white; padding:25px 10px;">
+     © 2026 Healthcare Appointment System | All Rights Reserved<br>
+</footer>
+
+<!-- ===== LOGIN LOGIC ===== -->
+<script>
+function loginCheck(){
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value.trim();
+
+    // Patient
+    if(email === "patient@hospital.com" && password === "patient123"){
+        alert("Patient Login Successful!");
+        window.location.href = "appointment.html";
+        return false;
+    }
+
+    // Doctor
+    else if(email === "doctor@hospital.com" && password === "doctor123"){
+        alert("Doctor Login Successful!");
+        window.location.href = "appointment.html";
+        return false;
+    }
+
+    // Admin
+    else if(email === "admin@hospital.com" && password === "admin123"){
+        alert("Admin Login Successful!");
+        window.location.href = "appointment.html";
+        return false;
+    }
+
+    else{
+        alert("Invalid email or password!");
+        return false;
+    }
+}
+</script>
+
+</body>
+</html>

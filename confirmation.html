@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Appointment Confirmed - Healthcare</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <div class="logo">Healthcare</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html" class="login-btn">Login</a>
+    </nav>
+</header>
+
+<div style="max-width:500px; margin:100px auto; text-align:center; color:white;">
+    <div class="confirm-circle animate-card">✓</div>
+    <h2 class="animate-card" style="color:#2dbf64;">Appointment Confirmed</h2>
+
+    <div class="card animate-card" style="text-align:left; color:black; background:#f0fff5;">
+        <p><strong>Status :</strong> Confirmed</p>
+        <p><strong>Department :</strong> <span id="dep"></span></p>
+        <p><strong>Doctor :</strong> <span id="doc"></span></p>
+        <p><strong>Date :</strong> <span id="dat"></span></p>
+        <p><strong>Time :</strong> <span id="tim"></span></p>
+    </div>
+
+    <div class="card animate-card" style="background:#fff5f5; margin-top:15px; text-align:left; color:#444;">
+        <strong>Reminder:</strong><br>
+        Arrive at least 15 minutes before your scheduled time and carry all necessary medical documents. Follow COVID-19 guidelines and wear a mask.
+    </div>
+
+    <div style="margin-top:20px;">
+        <a href="appointment.html" class="btn animate-card">Book Another Appointment</a>
+        <a href="index.html" class="btn animate-card">Go to Home</a>
+    </div>
+</div>
+
+<footer>
+    © 2026 Healthcare Appointment System | All Rights Reserved<br>
+    <img src="images/logo.png" alt="Logo" class="logo-footer">
+</footer>
+
+<script>
+const appointment = JSON.parse(localStorage.getItem('latestAppointment'));
+if(appointment){
+    document.getElementById('dep').innerText = appointment.department;
+    document.getElementById('doc').innerText = appointment.doctor;
+    document.getElementById('dat').innerText = appointment.date;
+    document.getElementById('tim').innerText = appointment.time;
+}
+</script>
+</body>
+</html>

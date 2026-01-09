@@ -1,0 +1,247 @@
+/* =========================
+   RESET
+========================= */
+* { 
+    margin:0; 
+    padding:0; 
+    box-sizing:border-box; 
+    font-family: Arial, sans-serif; 
+}
+
+/* =========================
+   BODY
+========================= */
+body {
+    min-height:100vh;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                url('images/hospital-bg.jpg') no-repeat center center fixed;
+    background-size:cover;
+    color:#ffffff; /* default text color */
+}
+
+/* =========================
+   HEADER
+========================= */
+header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 50px;
+    background: rgba(0,0,0,0.6);
+}
+header .logo {
+    font-size:26px;
+    font-weight:bold;
+    color:#2dbf64;
+}
+header nav a {
+    margin-left:20px;
+    text-decoration:none;
+    color:#ffffff;
+    font-weight:500;
+    transition:0.3s;
+}
+header nav a:hover {
+    color:#2dbf64;
+}
+header nav .login-btn {
+    padding:6px 14px;
+    background:#2dbf64;
+    color:white;
+    border-radius:5px;
+    transition:0.3s;
+}
+header nav .login-btn:hover {
+    background:#249c53;
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+    text-align:center;
+    padding:25px;
+    color:rgb(243, 226, 226);
+    margin-top:50px;
+    background: rgba(0,0,0,0.6);
+}
+footer img.logo-footer {
+    width:120px;
+    margin-top:10px;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+.btn {
+    padding:10px 20px;
+    background:#2dbf64;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    text-decoration:none;
+    transition:0.3s;
+}
+.btn:hover {
+    background:#249c53;
+    transform:scale(1.05);
+}
+
+/* =========================
+   CARDS
+========================= */
+.card {
+    background:white;
+    border-radius:10px;
+    padding:15px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.25);
+    margin-bottom:20px;
+    transition:0.3s;
+    color:#000000; /* text inside cards */
+}
+.card:hover {
+    transform:translateY(-5px);
+    box-shadow:0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* =========================
+   HEADINGS
+========================= */
+h1,h2,h3,h4,h5 {
+    margin-bottom:15px;
+    color:white; /* headings outside cards */
+}
+p {
+    margin-bottom:15px;
+}
+
+/* =========================
+   FORM ELEMENTS
+========================= */
+input, select, textarea { 
+    width:100%; 
+    padding:10px; 
+    margin-bottom:12px; 
+    border-radius:5px; 
+    border:1px solid #ccc; 
+    transition:0.3s;
+    color:#000; /* input text color */
+}
+input:focus, select:focus, textarea:focus { 
+    border-color:#2dbf64; 
+    outline:none; 
+    transform:scale(1.02);
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+.animate-card { 
+    animation: slideFade 0.8s ease forwards; 
+    opacity:0; 
+}
+@keyframes slideFade {
+    from{transform:translateY(30px); opacity:0;}
+    to{transform:translateY(0); opacity:1;}
+}
+
+/* =========================
+   HERO SECTION (Home Page)
+========================= */
+.hero {
+    text-align:center;
+    margin-top:80px;
+    color:white;
+}
+.hero h1, .hero p {
+    color:white;
+}
+
+/* =========================
+   SERVICES SECTION (Home Page)
+========================= */
+.services {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    margin:50px auto;
+    max-width:1000px;
+}
+.services .card img {
+    width:100%;
+    border-radius:10px;
+    margin-bottom:10px;
+}
+
+/* =========================
+   ABOUT US SECTION
+========================= */
+.team {
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    justify-content:center;
+}
+.team .card img {
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+/* =========================
+   CONTACT PAGE
+========================= */
+#contactSuccess { 
+    color:green; 
+    margin-top:10px; 
+}
+
+/* =========================
+   CONFIRMATION PAGE
+========================= */
+.confirm-circle {
+    width:120px;
+    height:120px;
+    margin:auto;
+    border-radius:50%;
+    background:#2dbf64;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:60px;
+    color:white;
+    margin-bottom:20px;
+}
+
+/* =========================
+   FORM LABELS
+========================= */
+label {
+    font-weight:bold;
+    color:#000; /* labels inside cards readable */
+}
+
+/* =========================
+   SELECT DROPDOWN
+========================= */
+select {
+    color:#000;
+    background:white;
+}
+
+/* =========================
+   ADDITIONAL COLORS FOR SECTIONS
+========================= */
+.hero {
+    background: rgba(0,0,0,0.5);
+    padding:50px 20px;
+    border-radius:15px;
+}
+.card {
+    background: #ffffff;
+}
+header, footer {
+    background: rgba(0,0,0,0.6);
+}
